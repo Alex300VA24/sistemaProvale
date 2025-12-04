@@ -1,0 +1,452 @@
+
+/* =========================================
+    VARIABLES DE DISEÑO (Design Tokens)
+    ========================================= */
+:root {
+    /* Paleta Principal - Sobria y Corporativa */
+    --primary-dark: #111827;       /* Negro/Azul muy oscuro */
+    --primary-light: #1f2937;      /* Gris oscuro para paneles */
+    
+    /* Color de Acento - Verde Agro (Más maduro que el verde pasto anterior) */
+    --accent-color: #10b981;       
+    --accent-hover: #059669;
+    
+    /* Superficies y Textos */
+    --bg-body: #f3f4f6;            /* Gris muy claro, limpio */
+    --surface-white: #ffffff;
+    --text-main: #111827;
+    --text-secondary: #6b7280;
+    --text-placeholder: #9ca3af;
+    
+    /* Bordes y Sombras */
+    --border-color: #e5e7eb;
+    --focus-ring: rgba(16, 185, 129, 0.25);
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Radios */
+    --radius-md: 8px;
+    --radius-lg: 16px;
+}
+
+/* =========================================
+    RESET & BASE
+    ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Tipografía moderna estándar */
+    background-color: var(--bg-body);
+    /* Fondo sutil y técnico en lugar de manchas */
+    background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+    background-size: 24px 24px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+/* =========================================
+    LAYOUT PRINCIPAL
+    ========================================= */
+.login-container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    width: 100%;
+    max-width: 1000px;
+    background: var(--surface-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    min-height: 600px;
+    animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Panel Izquierdo (Branding) */
+.login-left {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    color: white;
+    z-index: 1;
+}
+
+/* Patrón decorativo sutil en lugar de manchas literales */
+.login-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: -1;
+}
+
+.logo-container {
+    margin-bottom: 30px;
+    width: 100%; /* Asegura que tenga espacio para centrar */
+    display: flex;
+    justify-content: center;
+}
+
+/* Estilo para el Logo Real (Actualizado - Sin círculo, más grande) */
+.logo-login {
+    max-width: 100%;       /* Responsive */
+    width: 240px;          /* Ancho base mucho más grande */
+    height: auto;          /* Mantiene proporción */
+    max-height: 200px;     /* Límite de altura para no romper layout */
+    margin-bottom: 20px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); /* Sombra sutil para despegarlo del fondo */
+    /* Eliminados: border-radius, background, border, padding */
+}
+
+.institution-info h3 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.institution-info p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.divider {
+    width: 40px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    margin: 24px auto;
+}
+
+/* Panel Derecho (Formulario) */
+.login-right {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-header {
+    margin-bottom: 40px;
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.login-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+    FORMULARIO
+    ========================================= */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+/* CORRECCIÓN: Selector específico para el icono izquierdo (no el de toggle) */
+.input-wrapper > i:not(.toggle-password) {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-placeholder);
+    font-size: 18px;
+    transition: color 0.3s;
+    pointer-events: none; /* Evita que interfiera con clicks */
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px 14px 48px; /* Padding izquierdo para icono usuario/candado */
+    font-size: 15px;
+    color: var(--text-main);
+    background: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+/* Padding extra a la derecha SOLO para input de password para no chocar con el ojo */
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"].password-field {
+    padding-right: 48px;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-placeholder);
+}
+
+/* Efectos de Focus Modernos */
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.input-wrapper input:focus + i {
+    color: var(--accent-color);
+}
+
+/* CORRECCIÓN: Posicionamiento del ojo */
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    left: auto; /* Asegura que no herede left */
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-placeholder);
+    cursor: pointer;
+    padding: 8px; /* Área de click más cómoda */
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: var(--text-main);
+}
+
+/* Botón Principal */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-dark);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    color: var(--accent-color);
+    text-decoration: none;
+    margin-top: -15px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+    MODAL CUI (Código Único de Identificación)
+    ========================================= */
+.modalCUI {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 24, 39, 0.6); /* Backdrop oscuro */
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modalCUI.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+}
+
+.modal-dialog {
+    width: 90%;
+    max-width: 480px;
+    background: var(--surface-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modalCUI.show .modal-dialog {
+    transform: translateY(0);
+}
+
+.modal-header {
+    background-color: var(--bg-body);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.modal-body {
+    padding: 30px 24px;
+}
+
+.guia-visual {
+    background-color: #f0fdf4; /* Verde muy pálido */
+    border: 1px dashed var(--accent-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.guia-visual i {
+    font-size: 32px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.guia-visual p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.cui-input-container input {
+    width: 100%;
+    font-family: monospace;
+    font-size: 24px;
+    letter-spacing: 8px;
+    text-align: center;
+    padding: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+
+.cui-input-container input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.modal-footer {
+    padding: 20px 24px;
+    background-color: var(--bg-body);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.btn-secondary {
+    background: white;
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-body);
+}
+
+.btn-accent {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-accent:hover {
+    background: var(--accent-hover);
+}
+
+/* =========================================
+    RESPONSIVE
+    ========================================= */
+@media (max-width: 900px) {
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        min-height: auto;
+    }
+
+    .login-left {
+        padding: 30px;
+    }
+    
+    .login-right {
+        padding: 40px 30px;
+    }
+    
+    .logo-login {
+        width: 150px; /* Un poco más pequeño en móviles */
+        height: auto;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
